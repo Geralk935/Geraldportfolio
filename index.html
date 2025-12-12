@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gerald Haley | Professional Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Professional portfolio website for Gerald Haley" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-alt: #121729;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.1);
+      --text: #f9fafb;
+      --text-muted: #9ca3af;
+      --border-subtle: rgba(156, 163, 175, 0.25);
+      --radius-lg: 1.25rem;
+      --radius-xl: 1.75rem;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.65);
+      --max-width: 1080px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #1d2542 0, #050816 45%, #020617 100%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header / Nav */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to bottom, rgba(2, 6, 23, 0.9), rgba(2, 6, 23, 0.65), transparent);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.7);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+      gap: 1rem;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .nav-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: radial-gradient(circle at 30% 0, #60a5fa, #1d4ed8 40%, #020617 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.9), 0 18px 35px rgba(15, 23, 42, 0.9);
+    }
+
+    .nav-title {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-title-main {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .nav-title-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 0.15rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3b82f6, #22c55e);
+      transition: width 0.2s ease-out;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      background: radial-gradient(circle at 0 0, rgba(59, 130, 246, 0.4), transparent 55%);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.75);
+      cursor: pointer;
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, border-color 0.15s;
+    }
+
+    .nav-cta span {
+      font-size: 1.1rem;
+      transform: translateY(1px);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.9);
+      border-color: rgba(248, 250, 252, 0.8);
+    }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+
+    main {
+      flex: 1;
+    }
+
+    .hero {
+      padding: 4.5rem 0 3rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+      gap: 2.75rem;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.18rem 0.6rem 0.18rem 0.2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: linear-gradient(120deg, rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.4));
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-kicker-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 25% 0, #a5b4fc, #3b82f6);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 4vw, 3.2rem);
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, #60a5fa, #a855f7, #22c55e);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 38rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-welcome {
+      font-size: 0.92rem;
+      color: #e5e7eb;
+      max-width: 38rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      font-size: 0.82rem;
+    }
+
+    .hero-badge {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .hero-badge.accent {
+      border-color: rgba(59, 130, 246, 0.75);
+      background: radial-gradient(circle at 0 0, rgba(59, 130, 246, 0.4), rgba(15, 23, 42, 0.8));
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      border-radius: 999px;
+      padding: 0.7rem 1.4rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, border-color 0.15s ease-out,
+        background-color 0.15s ease-out;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6, #22c55e);
+      border: none;
+      color: #0b1120;
+      font-weight: 600;
+      box-shadow: 0 15px 40px rgba(37, 99, 235, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 22px 55px rgba(37, 99, 235, 0.7);
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.8);
+      border-color: rgba(148, 163, 184, 0.7);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 1);
+      border-color: rgba(248, 250, 252, 0.85);
+      transform: translateY(-1px);
+      box-shadow: 0 18px 35px rgba(15, 23, 42, 0.85);
+    }
+
+    .btn-primary span,
+    .btn-ghost span {
+      font-size: 1.15rem;
+      transform: translateY(1px);
+    }
+
+    .hero-photo-card {
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: radial-gradient(circle at 20% 0, rgba(59, 130, 246, 0.7), rgba(15, 23, 42, 1) 50%,
+          rgba(15, 23, 42, 1) 100%);
+      box-shadow: var(--shadow-soft);
+      padding: 1.2rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .hero-photo-wrapper {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4 / 4.4;
+      background: radial-gradient(circle at 0 0, #1d4ed8, #020617 60%);
+      border: 1px solid rgba(148, 163, 184, 0.65);
+    }
+
+
+ /* Three boxes under photo*/
+    .hero-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .hero-meta-card {
+      border-radius: 0.9rem;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      padding: 0.6rem 0.7rem;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .hero-meta-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 0.1rem;
+    }
+
+    .hero-meta-value {
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .hero-meta-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.2rem;
+    }
+
+    .hero-meta-pill {
+      padding: 0.1rem 0.45rem;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+
+    section {
+      padding: 2.5rem 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .section-title-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .section-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      max-width: 28rem;
+    }
+
+    .card {
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: linear-gradient(150deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.8));
+      padding: 1.4rem 1.35rem;
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.8);
+    }
+
+    /* About / Bio */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 1.8rem;
+    }
+
+    .about-text {
+      font-size: 0.95rem;
+      color: #e5e7eb;
+    }
+
+    .about-text p + p {
+      margin-top: 0.8rem;
+    }
+
+    .about-list {
+      margin-top: 1rem;
+      list-style: none;
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .about-list li::before {
+      content: "• ";
+      color: var(--accent);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .stat-item {
+      border-radius: 0.9rem;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      padding: 0.75rem;
+      background: radial-gradient(circle at 0 0, rgba(37, 99, 235, 0.22), rgba(15, 23, 42, 0.9));
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.1rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Skills */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 1.8rem;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .chip {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.65);
+      font-size: 0.78rem;
+      color: #e5e7eb;
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .chip.highlight {
+      border-color: rgba(59, 130, 246, 0.8);
+      background: radial-gradient(circle at 0 0, rgba(59, 130, 246, 0.45), rgba(15, 23, 42, 0.95));
+    }
+
+    .skills-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem 1rem;
+      font-size: 0.85rem;
+    }
+
+    .skills-list span {
+      color: var(--text-muted);
+    }
+
+    /* Experience */
+
+    .timeline {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.9rem;
+      align-items: flex-start;
+    }
+
+    .timeline-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: radial-gradient(circle at 30% 0, #60a5fa, #1d4ed8);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+      margin-top: 0.4rem;
+    }
+
+    .timeline-content {
+      border-radius: 0.9rem;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 0.85rem 0.95rem;
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-role {
+      font-weight: 500;
+    }
+
+    .timeline-meta {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .timeline-body {
+      font-size: 0.85rem;
+      color: #e5e7eb;
+      margin-top: 0.35rem;
+    }
+
+    .timeline-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .timeline-tag {
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* Portfolio */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .project-card {
+      border-radius: 1rem;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: radial-gradient(circle at 0 0, rgba(37, 99, 235, 0.22), rgba(15, 23, 42, 0.98));
+      padding: 0.95rem;
+      display: grid;
+      gap: 0.6rem;
+      transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, border-color 0.15s ease-out,
+        background-position 0.2s ease-out;
+      background-size: 180% 180%;
+      background-position: 0 0;
+      cursor: default;
+    }
+
+    .project-title {
+      font-size: 0.98rem;
+      font-weight: 500;
+    }
+
+    .project-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .project-description {
+      font-size: 0.84rem;
+      color: #e5e7eb;
+    }
+
+    .project-tags {
+      gap: 0.35rem;
+      font-size: 0.72rem;
+    }
+
+    .project-tag {
+      padding: 0.5rem;
+      border-radius: 20px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.8rem;
+      margin-top: 0.15rem;
+      color: #bfdbfe;
+    }
+
+    .project-link span {
+      font-size: 1rem;
+      transform: translateY(1px);
+    }
+
+    .project-reflection {
+      margin-top: 0.6rem;
+      padding-top: 0.6rem;
+      border-top: 1px dashed rgba(148, 163, 184, 0.5);
+      font-size: 0.84rem;
+      color: #e5e7eb;
+    }
+
+    .project-reflection h4 {
+      font-size: 0.9rem;
+      margin-bottom: 0.2rem;
+      color: #d1d5db;
+    }
+
+    .project-reflection p + h4 {
+      margin-top: 0.5rem;
+    }
+
+    /* Resume */
+
+    .resume-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 1.8rem;
+    }
+
+    .resume-list {
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .resume-list li strong {
+      color: #f9fafb;
+    }
+
+    .resume-subheading {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .resume-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.8rem;
+      font-size: 0.86rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    /* Blog */
+
+    .blog-card {
+      display: grid;
+      gap: 0.75rem;
+      font-size: 0.95rem;
+      color: #e5e7eb;
+    }
+
+    .blog-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .blog-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .blog-body p + p {
+      margin-top: 0.9rem;
+    }
+
+    /* Contact */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 1.8rem;
+    }
+
+    .contact-text {
+      font-size: 0.95rem;
+      color: #e5e7eb;
+    }
+
+    .contact-channels {
+      margin-top: 0.9rem;
+      display: grid;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .contact-channels a {
+      color: #bfdbfe;
+    }
+
+    .contact-channels span {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .field {
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .field input,
+    .field textarea {
+      border-radius: 0.8rem;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text);
+      padding: 0.55rem 0.75rem;
+      font: inherit;
+      outline: none;
+      resize: vertical;
+      min-height: 42px;
+      transition: border-color 0.15s ease-out, box-shadow 0.15s ease-out, background-color 0.15s ease-out;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: rgba(148, 163, 184, 0.7);
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: rgba(59, 130, 246, 0.9);
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.7), 0 12px 30px rgba(15, 23, 42, 0.9);
+      background: rgba(15, 23, 42, 1);
+    }
+
+    .contact-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    footer {
+      border-top: 1px solid rgba(15, 23, 42, 0.9);
+      padding: 1.4rem 0 1.8rem;
+      margin-top: 1.5rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.8rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .skills-grid,
+      .resume-layout,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-top: 3.5rem;
+      }
+
+      .hero-grid {
+        gap: 2rem;
+      }
+
+      .hero-photo-card {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav-links {
+        position: absolute;
+        inset: 100% 0 auto 0;
+        padding: 0.75rem 1.5rem 0.9rem;
+        background: radial-gradient(circle at 0 0, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.98));
+        border-bottom: 1px solid rgba(15, 23, 42, 0.8);
+        border-top: 1px solid rgba(15, 23, 42, 0.8);
+        flex-direction: column;
+        gap: 0.8rem;
+        transform-origin: top;
+        transform: scaleY(0);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 0.18s ease-out, opacity 0.18s ease-out;
+      }
+
+      .nav-links.open {
+        transform: scaleY(1);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+
+      .hero-actions {
+        gap: 0.6rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 2.1rem;
+      }
+
+      .hero-meta-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Header / Nav -->
+    <header>
+      <div class="container">
+        <nav class="nav">
+          <a href="#top" class="nav-brand">
+            <div class="nav-logo">GH</div>
+            <div class="nav-title">
+              <span class="nav-title-main">Gerald Haley</span>
+              <span class="nav-title-sub">Computer Science Major | Lone Star Honors College</span>
+            </div>
+          </a>
+
+          <button class="nav-toggle" aria-label="Toggle navigation" id="navToggle">☰</button>
+
+          <div class="nav-links" id="navLinks">
+            <a href="#top">Home</a>
+            <a href="#about">About</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#resume">Resume</a>
+            <a href="#blog">Blog</a>
+            <a href="#contact">Contact</a>
+          </div>
+
+          <a href="#contact" class="nav-cta">
+            <span>●</span>
+            <span>Let’s talk</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <div class="hero-kicker">
+                <div class="hero-kicker-dot"></div>
+                <span>Available for opportunities</span>
+              </div>
+
+              <h1 class="hero-title">
+                <span>Gerald Haley</span> – Lone Star Honors Student and Computer Science Major
+              </h1>
+
+              <p class="hero-subtitle">
+                I help students and organizations by combining technical skills with empathy, accessibility,
+                and a focus on mental health and learning differences.
+              </p>
+
+              <p class="hero-welcome">
+                Hello Welcome to my professional portfolio I am a computer science major at Lone Star College
+                Montgomery and a member of the Honors College This site showcases my work and growth as a
+                technical and professional communicator alongside the story of why I chose my major and how I
+                want to use it to help other students
+              </p>
+
+              <div class="hero-meta">
+                <div class="hero-badge accent">Based in Texas</div>
+                <div class="hero-badge">Open to internships & early-career roles</div>
+                <div class="hero-badge">Typically replies within 24 hours</div>
+              </div>
+
+              <div class="hero-actions">
+                <a href="#portfolio" class="btn-primary">
+                  View work samples
+                  <span>↗</span>
+                </a>
+                <a href="#resume" class="btn-ghost">
+                  View resume
+                  <span>📄</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Hero visual / photo -->
+            <aside class="hero-photo-card" aria-label="Professional photo">
+              <div class="hero-photo-wrapper">
+                <div class="hero-photo-inner">
+                  <!-- Replace with a real photo file if you have one -->
+                 <img src="IMG_1509.jpg" alt="Portrait of Gerald Haley">
+                  <div class="hero-photo-placeholder">
+                    <div class="hero-photo-head"></div>
+                    <div class="hero-photo-body"></div>
+                    <div class="hero-photo-base-glow"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-meta-grid">
+                <div class="hero-meta-card">
+                  <div class="hero-meta-label">Specialty</div>
+                  <div class="hero-meta-value">Accessibility & Support</div>
+                  <div class="hero-meta-pill-row">
+                    <div class="hero-meta-pill">Neurodivergent advocacy</div>
+                    <div class="hero-meta-pill">Student-focused resources</div>
+                  </div>
+                </div>
+
+                <div class="hero-meta-card">
+                  <div class="hero-meta-label">Experience</div>
+                  <div class="hero-meta-value">Emerging professional</div>
+                  <div class="hero-meta-pill-row">
+                    <div class="hero-meta-pill">Academic projects</div>
+                    <div class="hero-meta-pill">Portfolio artifacts</div>
+                  </div>
+                </div>
+
+                <div class="hero-meta-card">
+                  <div class="hero-meta-label">Currently</div>
+                  <div class="hero-meta-value">Honors student</div>
+                  <div class="hero-meta-pill-row">
+                    <div class="hero-meta-pill">Computer science</div>
+                    <div class="hero-meta-pill">Lone Star College</div>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- About / Bio -->
+      <section id="about">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-title-wrapper">
+              <div class="section-label">01</div>
+              <h2 class="section-title">About / Bio</h2>
+            </div>
+            <p class="section-subtitle">
+              A professional overview written for potential employers, graduate programs, and collaborators in my field.
+            </p>
+          </div>
+
+          <div class="about-grid">
+            <div class="card">
+              <div class="about-text">
+                <p>
+              My name is Gerald Haley, and I am a computer science major who wants to use his skills to provide help to people like me with a learning disability. I specialize in web development and digital content to provide users with new ways to learn subjects in college or high school. My background consists of JavaScript, CSS, C++, and Python. I use these skills to try to better the world in my own way.
+I first figured out what I wanted to do in college due to my natural curiosity about how video game programs worked growing up. I started to learn coding through YouTube videos and coding classes. I started to figure out when I started attending college that I have ADHD, a learning disability. Once I figured this out, I found that even though schools offer accommodations for students like me, they lack support for students who are not neurotypical.
+Through this diagnosis, I have been able to figure out what does and does not work for me, which has allowed me to pursue a goal bigger than myself. I am currently brainstorming how to make the website and what features I need to implement. Once I have a blueprint laid out, I will be making my first big step in my career with this website.
+I think that is what makes me different from other students with ADHD, I want to help my fellow man or woman struggling in school with the same things I’m struggling with. Outside of computer science, I love math and learning the different levels of it. I am about to start calculus II, and I cannot wait to learn more about Taylor series or parametric equations.
+                </p>
+              </div>
+
+              <ul class="about-list">
+                <li>Comfortable with independent work and collaborative team projects.</li>
+                <li>Experienced presenting to instructors, peers, and mixed technical/non-technical audiences.</li>
+                <li>Actively building a portfolio that blends writing, research, and digital design.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="stats-grid">
+                <div class="stat-item">
+                  <div class="stat-value">3+</div>
+                  <div class="stat-label">Major projects completed</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-value">4+</div>
+                  <div class="stat-label">Courses in core field</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-value">5+</div>
+                  <div class="stat-label">Teams collaborated with</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-value">∞</div>
+                  <div class="stat-label">Curiosity & growth mindset</div>
+                </div>
+              </div>
+
+              <div style="margin-top:1.1rem;">
+                <h3 class="resume-subheading">Interests</h3>
+                <ul class="about-list" style="margin-top:0.4rem;">
+                  <li>ADHD study strategies and neurodivergent support</li>
+                  <li>Technical and professional communication</li>
+                  <li>Accessible digital experiences for students</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-title-wrapper">
+              <div class="section-label">02</div>
+              <h2 class="section-title">Skills</h2>
+            </div>
+            <p class="section-subtitle">
+              Tools, technologies, and soft skills that shape how I approach professional and academic work.
+            </p>
+          </div>
+
+          <div class="skills-grid">
+            <div class="card">
+              <h3 class="resume-subheading">Core strengths</h3>
+              <div class="chip-row" style="margin-bottom: 0.8rem;">
+                <span class="chip highlight">Audience-aware writing</span>
+                <span class="chip">Research & synthesis</span>
+                <span class="chip">Organization & structure</span>
+                <span class="chip">Collaboration & communication</span>
+                <span class="chip">Adaptability & learning</span>
+              </div>
+
+              <h3 class="resume-subheading">Technical</h3>
+              <div class="skills-list">
+                <span>Writing: <strong>Reports, articles, portfolio pieces</strong></span>
+                <span>Web: <strong>HTML, CSS, basic JavaScript</strong></span>
+                <span>Tools: <strong>Microsoft/Google suite</strong></span>
+                <span>Data: <strong>Spreadsheets, basic analysis</strong></span>
+                <span>Design: <strong>Document layout, slide decks</strong></span>
+                <span>Other: <strong>Learning new tools quickly</strong></span>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="resume-subheading">Working style</h3>
+              <ul class="about-list" style="margin-top: 0;">
+                <li>Breaks complex assignments into manageable milestones and deliverables.</li>
+                <li>Values clear expectations, consistent communication, and thorough documentation.</li>
+                <li>Comfortable receiving feedback and iterating on drafts and designs.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section id="experience">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-title-wrapper">
+              <div class="section-label">03</div>
+              <h2 class="section-title">Experience Highlights</h2>
+            </div>
+            <p class="section-subtitle">
+              Selected roles and projects that have shaped how I collaborate, communicate, and solve problems.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <div class="timeline-header">
+                    <div>
+                      <div class="timeline-role">Student / Emerging Professional @ Lone Star College Montgomery</div>
+                      <div class="timeline-meta">Texas · 2023 – Present</div>
+                    </div>
+                    <div class="timeline-meta">Academic / Pre-professional</div>
+                  </div>
+                  <div class="timeline-body">
+                    Completed substantial projects in writing, research, and digital communication while balancing
+                    multiple courses and deadlines. Developed strong habits around planning, revising, and presenting
+                    work to different audiences, from instructors and peers to public-facing readers.
+                  </div>
+                  <div class="timeline-tags">
+                    <span class="timeline-tag">Project work</span>
+                    <span class="timeline-tag">Time management</span>
+                    <span class="timeline-tag">Communication</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                  <div class="timeline-header">
+                    <div>
+                      <div class="timeline-role">Course & portfolio projects</div>
+                      <div class="timeline-meta">Ongoing</div>
+                    </div>
+                    <div class="timeline-meta">Applied / Project-based</div>
+                  </div>
+                  <div class="timeline-body">
+                    Built artifacts like the ADHD Study Tactics document and this professional portfolio, gaining
+                    experience working with real constraints, real audiences, and real timelines. Focused on being
+                    reliable, organized, and open to learning from feedback.
+                  </div>
+                  <div class="timeline-tags">
+                    <span class="timeline-tag">Collaboration</span>
+                    <span class="timeline-tag">Professionalism</span>
+                    <span class="timeline-tag">Applied skills</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+          <!-- Portfolio / Work Samples -->
+      <section id="portfolio">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-title-wrapper">
+              <div class="section-label">04</div>
+              <h2 class="section-title">Portfolio / Work Samples</h2>
+            </div>
+            <p class="section-subtitle">
+              Two substantial samples with reflective commentary explaining context, process, rhetorical choices, and results.
+            </p>
+          </div>
+
+          <div class="projects-grid">
+            <!-- Work Sample 1 -->
+            <article class="project-card">
+              <div>
+                <h3 class="project-title">Work Sample #1: ADHD Study Tactics</h3>
+                <p class="project-meta">
+                  Professional / Academic Project – ENGL 2311 Technical and Professional Communication
+                </p>
+
+              </p>
+
+              </div>
+
+              <div class="project-tags">
+                <span class="project-tag">ADHD support</span>
+                <span class="project-tag">Standard Document</span>
+                <span class="project-tag">Technical & professional writing</span>
+              </div>
+
+              
+              
+              <p class="project-reflection">
+               <strong>Reflective Commentary</strong><br> For this project, I created a guide for people with ADHD to follow to help them study better for their classes called ADHD College Study Tactics. This study guide was designed with new students, primarily first and second semester students, to help them navigate coursework while managing the symptoms of ADHD, such as executive dysfunction or working memory issues.
+My goal is to provide resources for these challenges to make it so students would not struggle nearly as much. I made the guide into four sections: an explanation of why ADHD makes studying so difficult, a list of ADHD friendly study tactics, a tools and apps sections, and finally, environment tips. I felt this was the structure that was the easiest for me to follow, due to having a shortened attention span, as having the study methods show up really quickly guarantees students will read it.
+One of the tactics I used myself was calling them tactics instead of rules, as people with ADHD have a harder time following the rules or dealing with authority. This way, it feels like more of a suggestion, which students are largely going to remember a lot easier than if they were told they had to follow these rules. I included the app suggestions due to the fact that study methods do not always help, so as an alternative, using the different apps provided may help increase studying time and productivity.
+The most challenging part of making this was trying not to overwhelm the reader with different terms or too many tactics. So I prioritized the methods that had helped me when I needed to study. I also had to make sure to keep everything positive, not add anything negative, as that can and has discouraged me from using study rules before.
+               
+              </p>
+
+
+            </article>
+
+            <!-- Work Sample 2 -->
+            <article class="project-card">
+              <div>
+                <h3 class="project-title">Work Sample #2: Data Visualization Report</h3>
+                <p class="project-meta">Applied / Digital Project – Macroeconomics data report</p>
+              </div>
+
+
+
+               <div class="project-tags">
+                <span class="project-tag">ADHD research</span>
+                <span class="project-tag">Data Report</span>
+                <span class="project-tag">Technical analysis writing</span>
+</div>
+
+
+              <div class="project-reflection">
+                <h4>Reflective Commentary</h4>
+                <p>For this project, I did research, creating a report of the compilation of statistical data I read up on relating to ADHD within college populations. The purpose of this project was to learn how many students had ADHD, how it affects performance in college settings, and to relay this information to professors, faculty, and the accommodation office. This is done to help provide a clearer understanding of how many students have learning disabilities and what they each need to be better students.
+                    My approach was to sift through peer-reviewed papers, surveys, and  institutional data. The statistical report included statistics on ADHD prevalence in schools ranging from two percent to twelve percent, demographic patterns, academic patterns, and accommodations trends.
+                    Because the goal of the report was to help people make informed decisions rather than just present a list of statistics, I focused on communicating the information as clearly and simply as possible. I organized the data in a way that highlighted the most important patterns, such as the growing number of students who report ADHD or the academic challenges many of them face. I also wrote short, straightforward explanations for each section so readers could quickly understand why the information mattered. My goal was to make the report of something people could skim and still walk away with meaningful insights, instead of feeling overwhelmed by dense academic language or unnecessary detail.
+                </p>
+
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Resume / CV -->
+      <section id="resume">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-title-wrapper">
+              <div class="section-label">05</div>
+              <h2 class="section-title">Resume / CV</h2>
+            </div>
+            <p class="section-subtitle">
+              A concise, web-formatted resume with a downloadable PDF version tailored to early-career opportunities.
+            </p>
+          </div>
+
+          <div class="resume-layout">
+            <div class="card">
+              <h3 class="resume-subheading">Education</h3>
+              <ul class="resume-list">
+                <li>
+                  <strong>Computer Science (Honors)</strong> – Lone Star College Montgomery, Texas<br />
+                  In progress · Relevant coursework: Technical & Professional Communication, Macroeconomics, STEM courses
+                </li>
+              </ul>
+
+              <h3 class="resume-subheading">Experience</h3>
+              <ul class="resume-list">
+                <li>
+                  <strong>Student & Honors College Member</strong> – Lone Star College Montgomery · 2023–Present<br />
+                  • Completed projects connecting technical communication with real student needs.<br />
+                  • Developed ADHD Study Tactics resource to support neurodivergent learners.
+                </li>
+                <li>
+                  <strong>Major Course Project</strong> – Data Visualization Report · Macroeconomics<br />
+                  • Designed and delivered a data visualization report using economic data.<br />
+                  • Demonstrated skills in analysis, visual communication, and audience awareness.
+                </li>
+              </ul>
+
+              <h3 class="resume-subheading">Skills & Tools</h3>
+              <ul class="resume-list">
+                <li><strong>Writing & Communication:</strong> Reports, articles, instructions, presentations</li>
+                <li><strong>Digital Tools:</strong> Microsoft Office, Google Workspace</li>
+                <li><strong>Web / Design:</strong> HTML, CSS, basic JavaScript, slide and document design</li>
+                <li><strong>Other:</strong> ADHD advocacy, peer support, accessibility awareness</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3 class="resume-subheading">Accomplishments & Downloads</h3>
+              <ul class="resume-list">
+                <li><strong>Project Highlight:</strong> ADHD Study Tactics Standard Document and portfolio site.</li>
+                <li><strong>Professional Involvement:</strong> Honors College participation and STEM coursework.</li>
+              </ul>
+
+              <!-- Link to your actual resume PDF (same folder as this HTML file) -->
+              <a href="Resume for school.pdf" class="resume-download" target="_blank" rel="noopener noreferrer">
+                Download full resume (PDF)
+                <span>⬇</span>
+              </a>
+
+              <p style="font-size:0.8rem; color:var(--text-muted); margin-top:0.6rem;">
+                Note: This online summary is intentionally concise. The downloadable PDF contains full details,
+                including additional experience, awards, and relevant projects.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Blog Post / Article -->
+      <section id="blog">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-title-wrapper">
+              <div class="section-label">06</div>
+              <h2 class="section-title">Blog / Article</h2>
+            </div>
+            <p class="section-subtitle">
+              A 500–750 word piece demonstrating my voice, thinking, and emerging expertise in my field.
+            </p>
+          </div>
+
+          <div class="card blog-card">
+            <div>
+              <div class="blog-meta">Article · Thought piece</div>
+              <h3 class="blog-title">Designing for Real People: Why Audience Matters More Than Tools</h3>
+            </div>
+
+            <div class="blog-body">
+              <p>
+                When we talk about professional communication, it is easy to focus on tools first. We compare document
+                templates, debate which software is “best,” or obsess over the smallest details of formatting. While
+                those choices do matter, I have learned that the most important question rarely appears in a toolbar:
+                Who is this for, and what do they actually need from it? Keeping that question at the
+                center of my work has changed the way I approach assignments, projects, and even casual emails.
+              </p>
+              <p>
+                In many of my classes, we are asked to produce deliverables that look professional: reports, slide decks,
+                websites, and more. Early on, I treated these tasks primarily as design challenges. I wanted clean
+                layouts, consistent headings, and visually appealing color schemes. Over time, though, I realized that
+                polished design without a clear sense of audience can fall flat. A visually attractive report that fails
+                to answer a stakeholder’s questions is ultimately not doing its job, no matter how good it looks.
+              </p>
+              <p>
+                Thinking more deliberately about audience changed my process. Instead of jumping straight into drafting,
+                I now begin by identifying who will read the piece and what decisions they need to make after reading
+                it. For example, a busy manager might only have a few minutes to skim an executive summary, while a
+                class of peers might want more background and explanation. These differences affect everything from
+                structure and word choice to how much detail I include in explanations or data displays.
+              </p>
+              <p>
+                This audience-first mindset is especially important in digital contexts. When building a simple website
+                or online document, I try to imagine how someone will find, navigate, and use the content. Clear section
+                headings, descriptive link text, and concise introductions are not just “nice to have” details—they are
+                essential accessibility features. They help readers quickly decide whether the page is relevant and
+                guide them toward the information they need most. Tools like HTML and CSS simply give me more control
+                over how those choices appear on the screen.
+              </p>
+              <p>
+                Ultimately, focusing on audience has helped me see professional communication as a form of service.
+                Whether I am writing a report, designing a slide deck, or curating this portfolio, my goal is to respect
+                readers’ time and attention. That means being clear, honest about what I know and do not know, and
+                intentional about the structure and design of every piece. As I continue to grow in <strong>computer
+                science and technical communication</strong>, I want to keep asking that central question—“Who is this
+                for?”—and let the answer guide the choices I make on the page and on the screen.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-title-wrapper">
+              <div class="section-label">07</div>
+              <h2 class="section-title">Contact</h2>
+            </div>
+            <p class="section-subtitle">
+              Professional contact details and links for employers, collaborators, and mentors who would like to connect.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="card">
+              <div class="contact-text">
+                <p>
+                  I welcome inquiries about internships, early-career roles, collaborations, and mentorship. The easiest
+                  way to reach me is via email, but you can also connect with me on professional platforms linked below.
+                </p>
+              </div>
+
+              <div class="contact-channels">
+                <div>
+                  <strong>Email</strong><br />
+                  <a href="mailto:Gdhaley2019@gmail.com">Gdhaley2019@gmail.com</a>
+                </div>
+                <div>
+                  <strong>LinkedIn</strong><br />
+                  <a href="https://www.linkedin.com/in/gerald-haley-614556193/"
+                     target="_blank" rel="noopener noreferrer">
+                    linkedin.com/in/gerald-haley-614556193
+                  </a>
+                </div>
+                <div>
+                  <strong>Location & Availability</strong><br />
+                  <span>Based in Texas · Open to remote and hybrid opportunities.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <form class="contact-form">
+                <div class="field">
+                  <label for="name">Name</label>
+                  <input id="name" type="text" placeholder="Your name" />
+                </div>
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input id="email" type="email" placeholder="you@example.com" />
+                </div>
+                <div class="field">
+                  <label for="message">Message</label>
+                  <textarea id="message" rows="4"
+                    placeholder="Tell me a bit about your project or opportunity."></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width: fit-content;">
+                  Send message
+                  <span>➤</span>
+                </button>
+                <p class="contact-note">
+                  This form is currently a front-end demo. To receive submissions, connect it to a service like Formspree
+                  or your preferred email integration.
+                </p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-inner">
+          <div>© <span id="year"></span> Gerald Haley. All rights reserved.</div>
+          <div class="footer-links">
+            <a href="#top">Back to top</a>
+            <a href="https://www.linkedin.com/in/gerald-haley-614556193/"
+               target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Mobile nav toggle
+    const navToggle = document.getElementById("navToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    navToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    // Close nav when clicking a link (mobile)
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+      });
+    });
+
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
